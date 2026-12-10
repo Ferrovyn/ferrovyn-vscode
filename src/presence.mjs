@@ -192,7 +192,7 @@ export class PresenceController {
     const minutes = Number.isInteger(this.#settings.idleMinutes) && this.#settings.idleMinutes >= 1 && this.#settings.idleMinutes <= 120
       ? this.#settings.idleMinutes : DEFAULTS.idleMinutes;
     const remaining = this.#latestInteraction + minutes * 60_000 - now;
-    const inactive = !this.#focused ? 'unfocused'
+    const inactive = !this.#focused && this.#settings.clearWhenUnfocused ? 'unfocused'
       : this.#cleared ? 'cleared'
       : !this.#editor ? 'no-editor'
       : remaining <= 0 ? 'idle'

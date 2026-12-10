@@ -23,10 +23,11 @@ Open **Ferrovyn Presence: Show Status**, then **Open Presence Settings**. Settin
 | Large Image Key, Small Image Key | Blank. Enter artwork keys uploaded for this Application ID in Ferrovyn’s Developer Portal. |
 | Show Elapsed | On. Shows elapsed time for the current coding session. |
 | Idle Minutes | Five minutes. Sets when an inactive editor’s activity clears. |
+| Clear When Unfocused | Off. Activity stays while you use other apps, until the idle time runs out. Turn it on to clear activity as soon as you switch away from VS Code. |
 
 A details or state line is omitted when any value it uses is hidden or unavailable. For example, `Editing {file}` is omitted until file sharing is enabled and you open a saved file. Use **Preview Activity** before sharing. The extension takes the editor’s language ID and optionally the folder and file names. Source text, full paths, repository URLs, and branch names stay private. Your Ferrovyn account settings control activity visibility.
 
-Activity clears when the window loses focus or the editor goes idle. **Clear Activity** clears the current session until your next editor interaction or return to the window. **Pause Sharing** stays in effect for the current window until **Resume Sharing** or a reload. The extension reconnects if the Ferrovyn desktop app has stopped. After a permission denial or revocation, check the app permission in Ferrovyn and use **Resume Sharing** to retry manually.
+Activity clears when the editor goes idle, or when the window loses focus if **Clear When Unfocused** is on. **Clear Activity** clears the current session until your next editor interaction or return to the window. **Pause Sharing** stays in effect for the current window until **Resume Sharing** or a reload. The extension reconnects if the Ferrovyn desktop app has stopped. After a permission denial or revocation, check the app permission in Ferrovyn and use **Resume Sharing** to retry manually.
 
 ## Build and validate
 
@@ -35,6 +36,6 @@ From the repository root, run `npm test` for formatting and privacy tests, contr
 Run `npm run build`, then start an Extension Development Host with `code --extensionDevelopmentPath="<absolute path to this repository>"`. Use a test Application ID and a trusted workspace for the following checks.
 
 - With default settings, confirm the Ferrovyn status item reads **Off** and presents an enable action. Open **Enable Sharing**, inspect its disclosure, and cancel to confirm activity remains off. Verify the **Application ID needed** status by enabling in User Settings with a blank ID.
-- Supply the test ID and approve in Ferrovyn. Check the status item and preview with an active editor, test two opt-ins separately, and confirm focus, idle, clear, and pause behavior.
+- Supply the test ID and approve in Ferrovyn. Check the status item and preview with an active editor, test two opt-ins separately, and confirm background, focus (with Clear When Unfocused on), idle, clear, and pause behavior.
 - Open a second Extension Development Host window with the same Application ID. Check that clearing or closing a window leaves any activity owned by the other window intact.
 - Test Restricted Mode and recover a denied application using **Resume Sharing**. Verify with a second Ferrovyn account that activity respects audience settings and Invisible mode before release.

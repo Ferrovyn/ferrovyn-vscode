@@ -10,7 +10,7 @@ import { endpointPaths, RichPresence } from '../dist/rpc.mjs';
 import { DEFAULTS } from '../src/activity.mjs';
 import { PresenceController } from '../src/presence.mjs';
 
-const settings = { ...DEFAULTS, enabled: true, applicationId: 'a_0000000000001' };
+const settings = { ...DEFAULTS, enabled: true, applicationId: 'a_0000000000001', clearWhenUnfocused: true };
 
 async function until(done) {
   const deadline = Date.now() + 4_000;

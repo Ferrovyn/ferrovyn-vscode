@@ -111,6 +111,12 @@
           "default": 5,
           "scope": "application",
           "description": "Clear activity after this many minutes without interaction with the active text editor."
+        },
+        "ferrovynPresence.clearWhenUnfocused": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "description": "Clear activity as soon as you switch away from VS Code. When off, activity stays while you use other apps until the idle time runs out."
         }
       }
     }

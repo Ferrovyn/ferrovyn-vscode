@@ -9,6 +9,7 @@ export const DEFAULTS = Object.freeze({
   smallImageKey: '',
   showElapsed: true,
   idleMinutes: 5,
+  clearWhenUnfocused: false,
 });
 
 const CODE_DOCUMENTS = new Set(['file', 'vscode-remote', 'untitled']);

@@ -103,7 +103,7 @@ test('requires local opt-in, valid application ID, and workspace trust before co
 });
 
 test('approval remains available when Ferrovyn gains focus and activity only sends on return', () => {
-  const h = harness();
+  const h = harness({ settings: { clearWhenUnfocused: true } });
   const [client] = h.clients;
   client.report('waiting_for_user');
   assert.equal(h.controller.state, 'approval');
@@ -118,7 +118,7 @@ test('approval remains available when Ferrovyn gains focus and activity only sen
 });
 
 test('editor changes preserve elapsed time, and focus loss, idle and clear stop only this activity', () => {
-  const h = harness();
+  const h = harness({ settings: { clearWhenUnfocused: true } });
   const [client] = h.clients;
   client.report('ready');
   const start = h.now();
@@ -145,6 +145,25 @@ test('editor changes preserve elapsed time, and focus loss, idle and clear stop 
   assert.equal(h.controller.state, 'cleared');
   assert.equal(h.sent.size, 0);
   h.controller.interact();
+  assert.equal(h.controller.state, 'sharing');
+});
+
+test('by default activity stays while VS Code is in the background, until the idle time runs out', () => {
+  const h = harness();
+  const [client] = h.clients;
+  client.report('ready');
+  const start = h.now();
+  h.controller.setFocus(false);
+  assert.equal(h.controller.state, 'sharing');
+  assert.equal(h.sent.get(client).details, 'Coding in Rust');
+  h.advance(60_000);
+  h.controller.setFocus(true);
+  assert.equal(h.sent.get(client).timestamps.start, start);
+  h.controller.setFocus(false);
+  h.advance(5 * 60_000);
+  assert.equal(h.controller.state, 'idle');
+  assert.equal(h.sent.size, 0);
+  h.controller.setFocus(true);
   assert.equal(h.controller.state, 'sharing');
 });
 
