@@ -79,14 +79,14 @@ test('native status is accessible and enabling shows the disclosure before writi
   host.confirm('Enable Sharing');
   await host.command('enable');
   assert.deepEqual(host.writes, [
-    { key: 'applicationId', value: 'a_0000000000001', scope: 1 },
+    { key: 'applicationId', value: 'a_k609b8zfk1awa', scope: 1 },
     { key: 'enabled', value: true, scope: 1 },
   ]);
 });
 
 test('a blank application ID has a recovery action and Restricted Mode blocks enable', async t => {
-  const missing = editorHost({ initial: { enabled: true } });
-  const restricted = editorHost({ initial: { enabled: true }, trusted: false });
+  const missing = editorHost({ initial: { enabled: true, applicationId: '' } });
+  const restricted = editorHost({ initial: { enabled: true, applicationId: '' }, trusted: false });
   t.after(missing.dispose);
   t.after(restricted.dispose);
   await missing.command('status');

@@ -4,11 +4,11 @@ Share the language in your active editor and the time you’ve been coding with 
 
 ## Enable sharing
 
-1. Open **Ferrovyn Presence: Enable Sharing** from the Command Palette. Enter the public Application ID of a Ferrovyn application with Rich Presence enabled when prompted.
+1. Open **Ferrovyn Presence: Enable Sharing** from the Command Palette.
 2. Review the activity preview and choose **Enable Sharing**. Open the Ferrovyn desktop app, sign in, turn on account activity sharing, and approve the app when prompted.
 3. Return to VS Code and open a text editor. The Ferrovyn status-bar item opens a menu with connection status, a preview, and controls.
 
-The Application ID defaults to blank pending registration of the official coding presence app. For local review, use a registered test application. Older Ferrovyn clients can display a **Playing [application name]** headline above the coding details.
+The extension uses the official Ferrovyn coding presence app (`a_k609b8zfk1awa`) by default. To show activity as your own app instead, set **Application ID** to its public ID; it needs Rich Presence enabled. Older Ferrovyn clients can display a **Playing [application name]** headline above the coding details.
 
 ## Customize activity
 
@@ -33,9 +33,9 @@ Activity clears when the editor goes idle, or when the window loses focus if **C
 
 From the repository root, run `npm test` for formatting and privacy tests, controller tests, and isolated IPC transport tests. The source uses JavaScript modules and a CommonJS VS Code entry point. `npm run build` copies the vendored Ferrovyn SDK in `vendor/ferrovyn-rpc/` and its MIT license into `dist/`, so the package has no runtime dependencies. Run `npm run package:vsix` to create `dist/ferrovyn-coding-presence.vsix` using Microsoft’s packager.
 
-Run `npm run build`, then start an Extension Development Host with `code --extensionDevelopmentPath="<absolute path to this repository>"`. Use a test Application ID and a trusted workspace for the following checks.
+Run `npm run build`, then start an Extension Development Host with `code --extensionDevelopmentPath="<absolute path to this repository>"`. Use a trusted workspace for the following checks.
 
 - With default settings, confirm the Ferrovyn status item reads **Off** and presents an enable action. Open **Enable Sharing**, inspect its disclosure, and cancel to confirm activity remains off. Verify the **Application ID needed** status by enabling in User Settings with a blank ID.
-- Supply the test ID and approve in Ferrovyn. Check the status item and preview with an active editor, test two opt-ins separately, and confirm background, focus (with Clear When Unfocused on), idle, clear, and pause behavior.
+- Enable sharing and approve the app in Ferrovyn. Check the status item and preview with an active editor, test two opt-ins separately, and confirm background, focus (with Clear When Unfocused on), idle, clear, and pause behavior.
 - Open a second Extension Development Host window with the same Application ID. Check that clearing or closing a window leaves any activity owned by the other window intact.
 - Test Restricted Mode and recover a denied application using **Resume Sharing**. Verify with a second Ferrovyn account that activity respects audience settings and Invisible mode before release.

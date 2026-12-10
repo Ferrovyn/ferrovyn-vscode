@@ -56,9 +56,9 @@
         },
         "ferrovynPresence.applicationId": {
           "type": "string",
-          "default": "",
+          "default": "a_k609b8zfk1awa",
           "scope": "application",
-          "description": "Public Application ID for a registered Ferrovyn app with Rich Presence enabled."
+          "description": "Public Application ID of the Ferrovyn app to show activity as. Leave the default to use the official coding presence app, or enter your own app with Rich Presence enabled."
         },
         "ferrovynPresence.shareProjectName": {
           "type": "boolean",

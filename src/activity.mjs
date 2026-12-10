@@ -1,6 +1,6 @@
 export const DEFAULTS = Object.freeze({
   enabled: false,
-  applicationId: '',
+  applicationId: 'a_k609b8zfk1awa', // the official Ferrovyn coding presence app
   shareProjectName: false,
   shareFileName: false,
   details: 'Coding in {language}',
