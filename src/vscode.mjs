@@ -21,6 +21,12 @@ const status = {
   error: ['Activity error', 'warning', 'Check your Ferrovyn Presence settings.'],
 };
 
+/** Status bar text: says it is connected while sharing, otherwise just the brand next to the state icon. */
+export function statusText(state) {
+  const [, icon] = status[state];
+  return state === 'sharing' ? `$(${icon}) Connected to Ferrovyn` : `$(${icon}) Ferrovyn`;
+}
+
 function previewLines(value) {
   return [
     value.details,
@@ -55,8 +61,8 @@ export function activate(vscode, context) {
       }
     },
     onChange(state, message) {
-      const [label, icon, explanation] = status[state];
-      item.text = `$(${icon}) Ferrovyn`;
+      const [label, , explanation] = status[state];
+      item.text = statusText(state);
       item.tooltip = `Ferrovyn Presence · ${label}\n${message || explanation}`;
       item.accessibilityInformation = { label: `Ferrovyn Presence. ${label}. ${message || explanation}`, role: 'button' };
     },

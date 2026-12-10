@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { activate } from '../src/vscode.mjs';
+import { activate, statusText } from '../src/vscode.mjs';
 
 function editorHost({ initial = {}, trusted = true } = {}) {
   const values = { ...initial };
@@ -97,4 +97,10 @@ test('a blank application ID has a recovery action and Restricted Mode blocks en
   assert.match(restricted.item.tooltip, /Restricted Mode/);
   assert.match(restricted.prompts[0].title, /Trust this workspace/);
   assert.deepEqual(restricted.writes, []);
+});
+
+test('the status bar says it is connected to Ferrovyn only while sharing', () => {
+  assert.equal(statusText('sharing'), '$(broadcast) Connected to Ferrovyn');
+  assert.equal(statusText('connecting'), '$(sync~spin) Ferrovyn');
+  assert.equal(statusText('disabled'), '$(circle-slash) Ferrovyn');
 });
